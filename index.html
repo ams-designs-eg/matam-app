@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FFF7EC">
+<title>بيت الحاج — أكل بيتي مصري | اطلب أونلاين</title>
+<meta name="description" content="بيت الحاج: كشري، ملوخية، محشي، فطير وحواوشي — أكل بيتي مصري طازة كل يوم. اطلب أونلاين توصيل أو استلام.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800&family=Almarai:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23C0451F'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='15' font-weight='700' fill='%23fff' text-anchor='middle'%3E%D8%AD%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="hdr"><div class="wrap"><div class="hdr__in">
+  <a class="brand" href="#top">
+    <span class="brand__m">ح</span>
+    <span><span class="brand__t">بيت الحاج</span><br><span class="brand__s">أكل بيتي مصري</span></span>
+  </a>
+  <button class="iconbtn" id="searchBtn" aria-label="بحث">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  </button>
+  <button class="cartbtn" id="openCart">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h2l2.5 11h9L20 8H7"/><circle cx="10" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg>
+    <span id="cartCount">السلة</span>
+  </button>
+</div></div></header>
+
+<main id="top">
+  <!-- MENU VIEW -->
+  <section class="view on" id="view-menu">
+    <div class="hero"><div class="wrap"><div class="hero__in">
+      <div>
+        <span class="kicker">مطبخ بيتي · فرع المهندسين</span>
+        <h1>أكل بيتي على أصوله، <span>يوصلك سخن</span></h1>
+        <p class="hero__p">كشري، ملوخية، محشي، فطير مشلتت وحواوشي — نفس طعم البيت، بنطبخ كل يوم الصبح من مواد طازة.</p>
+        <div class="hero__cta">
+          <button class="btn" id="heroOrder">اطلب دلوقتي</button>
+          <button class="btn btn--ghost" id="heroMenu">شوف المنيو</button>
+        </div>
+        <div class="hero__facts">
+          <div><b>45 دقيقة</b> متوسط التوصيل</div>
+          <div><b>0 ج.م</b> توصيل فوق 250</div>
+          <div><b>4.8</b> تقييم 1,240 طلب</div>
+        </div>
+      </div>
+      <div class="hero__img"><img src="img/koshari.jpg" alt="طبق كشري مصري"></div>
+    </div></div></div>
+
+    <div class="stickybar"><div class="wrap">
+      <div class="search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="دوّر على طبق… كشري، ملوخية، حلو" aria-label="بحث في المنيو">
+      </div>
+      <div class="chips" id="chips"></div>
+    </div></div>
+
+    <div class="menu"><div class="wrap" id="menuBox"></div></div>
+  </section>
+
+  <!-- CART VIEW -->
+  <section class="view" id="view-cart"><div class="wrap">
+    <div class="vhd"><button class="back" data-back="menu" aria-label="رجوع">→</button><h2>السلة</h2><span class="mono" id="cartCount2" style="margin-inline-start:auto;color:var(--muted);font-size:13px"></span></div>
+    <div id="cartBox"></div>
+  </div></section>
+
+  <!-- CHECKOUT VIEW -->
+  <section class="view" id="view-checkout"><div class="wrap">
+    <div class="vhd"><button class="back" data-back="cart" aria-label="رجوع">→</button><h2>إتمام الطلب</h2></div>
+    <div class="mode" id="modeBox">
+      <button class="on" data-mode="delivery">توصيل<span>45–60 دقيقة · 25 ج.م</span></button>
+      <button data-mode="pickup">استلام<span>جاهز في 20 دقيقة · مجانًا</span></button>
+    </div>
+    <div class="card">
+      <div class="field"><label for="fName">الاسم *</label><input id="fName" placeholder="مثال: أحمد سعيد" autocomplete="name"><span class="msg">اكتب اسمك.</span></div>
+      <div class="field"><label for="fPhone">الموبايل *</label><input id="fPhone" type="tel" inputmode="tel" placeholder="01X XXXX XXXX" autocomplete="tel"><span class="msg">اكتب رقم موبايل مصري صحيح (11 رقم).</span></div>
+      <div class="field" id="addrField"><label for="fAddr">العنوان *</label><input id="fAddr" placeholder="الشارع، رقم العمارة، الدور" autocomplete="street-address"><span class="msg">اكتب العنوان بالتفصيل.</span></div>
+      <div class="field" id="noteField" style="margin-bottom:0"><label for="fNote">ملاحظات للمطبخ</label><input id="fNote" placeholder="مثال: بدون شطة، زوّد دقة"></div>
+    </div>
+    <div class="card">
+      <div class="opt__t">طريقة الدفع</div>
+      <div class="pay-opt">
+        <label><input type="radio" name="pay" value="cash" checked> كاش عند الاستلام</label>
+        <label><input type="radio" name="pay" value="card"> بطاقة</label>
+      </div>
+      <p style="font-size:11.5px;color:var(--muted);margin-top:8px">نموذج تجريبي — لا يتم سحب أي مبلغ.</p>
+    </div>
+    <div class="card" id="checkoutSum"></div>
+    <button class="btn btn--full" style="margin-top:12px" id="placeOrder">تأكيد الطلب</button>
+  </div></section>
+
+  <!-- CONFIRM VIEW -->
+  <section class="view" id="view-confirm"><div class="wrap">
+    <div class="confirm">
+      <div class="tick">✓</div>
+      <h2>تم استلام طلبك</h2>
+      <p style="color:var(--muted);font-size:14px">المطبخ بدأ يجهز طلبك دلوقتي.</p>
+      <div class="no" id="orderNo">#—</div>
+    </div>
+    <div class="eta" id="etaBox"></div>
+    <div class="card" style="margin-top:12px"><div id="confirmSum"></div></div>
+    <button class="btn btn--wa btn--full" style="margin-top:12px" id="waOrder">ابعت الطلب على واتساب</button>
+    <button class="btn btn--ghost btn--full" style="margin-top:8px" id="trackBtn">تتبّع الطلب</button>
+    <button class="btn btn--ghost btn--full" style="margin-top:8px" data-back="menu">رجوع للمنيو</button>
+  </div></section>
+
+  <!-- TRACK VIEW -->
+  <section class="view" id="view-track"><div class="wrap">
+    <div class="vhd"><button class="back" data-back="confirm" aria-label="رجوع">→</button><h2>تتبّع الطلب</h2><span id="trackNo" style="margin-inline-start:auto;color:var(--terra);font-weight:800;font-family:var(--disp);font-size:13px"></span></div>
+    <div class="card"><div class="steps" id="steps"></div></div>
+    <div class="eta" id="trackEta"></div>
+    <button class="btn btn--ghost btn--full" style="margin-top:12px" id="advance">تحديث الحالة (نموذج تجريبي)</button>
+    <button class="btn btn--wa btn--full" style="margin-top:8px" id="waTrack">تواصل على واتساب</button>
+  </div></section>
+</main>
+
+<div class="cartbar" id="cartbar"><div class="wrap"><div class="cartbar__in">
+  <span class="n" id="barCount">0</span><b id="barTotal">0 ج.م</b>
+  <button class="go" id="barGo">اعرض السلة</button>
+</div></div></div>
+
+<footer class="foot"><div class="wrap">
+  <div class="foot__g">
+    <div>
+      <h4 style="color:#fff">بيت الحاج</h4>
+      <p>مطبخ بيتي مصري · 12 شارع شهاب، المهندسين، الجيزة · يوميًا 11 ص – 2 ص</p>
+    </div>
+    <div><h4>المنيو</h4><p>كشري · ملوخية · محشي · فطير · حواوشي · حلو</p></div>
+    <div><h4>تواصل</h4><p>0100 000 0000<br>واتساب · توصيل داخل الجيزة والقاهرة</p></div>
+  </div>
+  <div class="foot__b">
+    <span class="badge2">نموذج تجريبي — تصميم AMS Designs · الأسماء والأسعار وهمية</span>
+    <span>© 2026 بيت الحاج</span>
+  </div>
+</div></footer>
+
+<div class="sheet" id="sheet"><div class="sheet__b" id="sheetBody"></div></div>
+<div class="toast" id="toast"></div>
+<script src="assets/app.js"></script>
+</body>
+</html>
